@@ -1,9 +1,213 @@
+
 ---
-title: "About"
+title: "Mini Project 1"
 ---
 
-About this site
+## Introduction
+
+Movie reviews provide a way to understand how people respond to films through both written language and numerical ratings. In a review, people can show positive or negative opinions using different words, while they can use rating to measure their overall feeling of a film. These two types information may be related.
+
+In this project, I will analyze movie reviews from Rotten Tomatoes. Investigating the relationship between sentiment of the words used in reviews and other results, such as review type, review score, if the reviewer is top critics or not.
+
+The Rotten Tomatoes movie reviews data sourced by Kaggle, collect data form publicly available website since Jan 1, 1800 till Oct 31, 2020. Most of the part in this project uses the data only from Jan 1, 2020 till Oct 31, 2020.
+
+## Raw data
 
 ```{r}
-1 + 1
+#| echo: false
+#| message: false
+#| warning: false
+
+library(tidytext)
+library(tidyverse)
+movie_review <- read_csv("/Users/zhugeyouyou/Desktop/SDS264_F26/rotten_tomatoes_critic_reviews.csv")
+view(movie_review)
 ```
+
+## The relationship between the review type and review content
+
+Do movie reviews labeled "Fresh" tend to have more positive sentiment, while reviews labeled "Rotten" tend to have more negative sentiment?
+
+Hypothesis: Fresh reviews will have more positive sentiment, while Rotten reviews will have more negative sentiment.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+# count the number of fresh and rotten
+movie_review |>
+  count(review_type)
+
+movie_review_clean <- movie_review |>
+  mutate(str_to_lower(review_content))
+
+# split the review content into individual tokens
+review_word <- movie_review |>
+  unnest_tokens(word, review_content)
+
+# decided each which words are positive and which are negative
+# inner join keep the words both in the review content and sentiment dictionary
+review_sentiment <- review_word |>
+  inner_join(get_sentiments("bing"), by = "word")
+
+# count the sentiment number both in fresh and rotten
+sentiment_count <- review_sentiment |>
+  count(review_type, sentiment)
+
+sentiment_count
+```
+
+```{r,fig.alt = "A bar chart shows the proportion of sentiment content by review type. Negative is represent by red, and positive is represent by blue. X-axis is two different types of reviews, which is Fresh and Rotten, the y-axis is the proportion from 0.00 to 1.00. The positive sentiment of Fresh reveiw is around 0.625, and the positive sentiment of Rotten review is around 0.4375. There is legend at the right side of the chart.", echo = FALSE, warning=FALSE}
+
+#| echo: false
+#| message: false
+#| warning: false
+
+# make a visualization for sentiment_count
+sentiment_count |>
+  group_by(review_type) |>
+  mutate(prop = n / sum(n)) |>
+  ggplot(aes(x = review_type,
+             y = prop,
+             fill = sentiment)) + 
+  geom_col() +
+  labs(title = "Sentiment by Review Type",
+       x = "Review type",
+       y = "Proportion",
+       fill = "Sentiment",
+       caption = "Figure 1: Sentiment distribution of Fresh and Rotten movie reviews.")
+```
+
+The bar chart above shows that Fresh reviews have a higher proportion of positive sentiment, while Rotten reviews have a higher proportion of negative sentiment. The distribution of sentiments words are different between Fresh and Rotten reviews.
+
+## Will the top critics tend to use longer words in the review?
+
+Hypothesis: top critics might use longer and fancier words.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+movie_critic_summary <- movie_review |>
+  # only take the reviews after 2020-01-01
+  filter(review_date >= as.Date("2020-01-01"))
+  
+# divide the reviews from top critics and other critics
+review_word |>
+  filter(review_date >= as.Date("2020-01-01")) |>
+  #count the word length
+  mutate(word_length = str_length(word)) |>
+  #only select the column I need
+  select(top_critic, word, word_length) |>
+  group_by(top_critic) |>
+  #calculate the average and median word length by critic type
+  summarise(
+    average_word_length = mean(word_length, na.rm = TRUE),
+    median_word_length = median(word_length, na.rm = TRUE)
+  )
+```
+The tibble above shows that the average word length of the review from top critics are a little bit longer than ragular critics. The median word length from both side is the same. Thus, the top critics won't use longer or more flowery words to evaluate the movie.
+
+## Make a word cloud for top and regular critics
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(wordcloud)
+
+review_word_clean <- review_word |>
+  #change all letters into lower case
+  mutate(word = str_to_lower(word),
+         critic_type = if_else(top_critic, "Top", "Regular")) |>
+  #only keep the letters but not numbers and only keep the data in 2020
+  filter(str_detect(word, "[a-z]"),
+         review_date >= as.Date("2020-01-01")) |>
+  #only contains the words related with emotion
+  inner_join(sentiments, by = "word")
+
+#divide the top and regular critics
+top_critic_words <- review_word_clean |>
+  filter(critic_type == "Top") |>
+  count(word, sort = TRUE) |>
+  slice_max(order_by = n, n = 50)
+
+regular_critic_words <- review_word_clean |>
+  filter(critic_type == "Regular") |>
+  count(word, sort = TRUE) |>
+  slice_max(order_by = n, n = 50)
+
+#word cloud of top critics words  
+wordcloud(
+  words = top_critic_words$word,
+  freq = top_critic_words$n,
+  max.words = 50,
+  random.order = FALSE,
+  colors = "blue")
+
+#word cloud of regular critics words
+wordcloud(
+  words = regular_critic_words$word,
+  freq = regular_critic_words$n,
+  max.words = 50,
+  random.order = FALSE,
+  colors = "red")
+```
+
+From these two word clouds from top critics and regular critics, it shows there is no significant difference in the words chosen by these two groups of people. This further substantiates the earlier point that top critics do not use longer, more sophisticated, or more elaborate vocabulary in their reviews.
+
+## The relationship between the sentiment of review content and review score
+
+Hypothesis: the higher the review score is, the larger number of positive words used in review content, thus the sentiment score will be higher.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+movie_score_clean <- movie_review |>
+  #only keep the data after 2020.1.1
+  filter(review_date >= as.Date("2020-01-01"),
+         #only keep those scores with full score 5
+         str_detect(review_score, "/5$")) |>
+  #let the score only keep the number before /
+  mutate(review_score = str_remove(review_score, "/5$"),
+         #change the score into numeric
+         review_score = as.numeric(review_score)) |>
+  #only select the column I need
+  select(rotten_tomatoes_link, review_score, review_content) |>
+  #choose those words are in sentiment dictionary
+  unnest_tokens(word, review_content) |>
+  inner_join(get_sentiments("bing"), by = "word") |>
+  count(rotten_tomatoes_link, review_score, sentiment) |>
+  #change positive and negative into two columns
+  pivot_wider(
+    names_from = sentiment,
+    values_from = n,
+    values_fill = 0) |>
+  #create another column to calculate sentiment score
+  mutate(sentiment_score = positive - negative)
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+#create a scatter plot
+ggplot(movie_score_clean, aes(x = sentiment_score, 
+                              y = review_score)) +
+  #There might be different reviews but same score so use jitter
+  geom_jitter(width = 0.15, height = 0.15, alpha = 0.3) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Relationship Between Sentiment and Review Score",
+       x = "Sentiment Score (Positive - Negative)",
+       y = "Review Score (out of 5)") +
+  theme_minimal()
+```
+
+The scatter plot above shows the relationship between sentiment score and review score. The linear line shows that the higher the sentiment score is the higher the review score is, which suggests a possible positive correlation between the sentiment score and review score. Therefore, overall the Fresh status review and reviewers who give the film higher score will use more positive words in their review content.
+

@@ -1,16 +1,79 @@
 [
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Choropleth maps",
     "section": "",
-    "text": "About this site\n\n1 + 1\n\n[1] 2"
+    "text": "Data source: eia.gov\nAs can be seen from this map, renewable energy generation in the western half of the United States is projected to be relatively higher than in the eastern half by 2025, with the exception of Maine and Vermont, which also show higher levels of generation.\nThese regional disparities in renewable energy output are likely driven by a combination of factors, including the distribution of natural resources, geography, population density, policy frameworks, and the historical structure of the power grid. For. instance, the western and mid-western regions possess vast tracts of flat, inexpensive, and sparsely populated land, with concentrated wind and solar energy resources and abundant sunshine. However, the eastern region is characterized by a dense population, high forest coverage, and significant topographical variation, making it difficult to develop large-scale, land-intensive onshore wind power or centralized photovoltaic projects. In Maine and Vermont, by contrast, the relatively small population and the absence of energy-intensive heavy industry result in a very low baseline for total electricity demand; consequently, even a small number of renewable energy projects can account for a very high share of total power generation.\n\n\nWarning in geom_polygon(aes(x = long, y = lat, group = group, fill =\nrenewable_pct, : Ignoring unknown aesthetics: text"
+  },
+  {
+    "objectID": "resources.html#graph-1-renewable-resources",
+    "href": "resources.html#graph-1-renewable-resources",
+    "title": "Choropleth maps",
+    "section": "",
+    "text": "Data source: eia.gov\nAs can be seen from this map, renewable energy generation in the western half of the United States is projected to be relatively higher than in the eastern half by 2025, with the exception of Maine and Vermont, which also show higher levels of generation.\nThese regional disparities in renewable energy output are likely driven by a combination of factors, including the distribution of natural resources, geography, population density, policy frameworks, and the historical structure of the power grid. For. instance, the western and mid-western regions possess vast tracts of flat, inexpensive, and sparsely populated land, with concentrated wind and solar energy resources and abundant sunshine. However, the eastern region is characterized by a dense population, high forest coverage, and significant topographical variation, making it difficult to develop large-scale, land-intensive onshore wind power or centralized photovoltaic projects. In Maine and Vermont, by contrast, the relatively small population and the absence of energy-intensive heavy industry result in a very low baseline for total electricity demand; consequently, even a small number of renewable energy projects can account for a very high share of total power generation.\n\n\nWarning in geom_polygon(aes(x = long, y = lat, group = group, fill =\nrenewable_pct, : Ignoring unknown aesthetics: text"
+  },
+  {
+    "objectID": "resources.html#graph-2-main-energy-source",
+    "href": "resources.html#graph-2-main-energy-source",
+    "title": "Choropleth maps",
+    "section": "Graph 2: Main Energy Source",
+    "text": "Graph 2: Main Energy Source\nAs shown in this map, most parts of the United States still rely primarily on fossil fuels for their energy supply, while Washington, Oregon, and Idaho depend on hydroelectric power. Meanwhile, some flat areas in the central region rely on wind power.\nWashington, Oregon, and Idaho—located in the Pacific Northwest—experience high levels of precipitation and snowfall and are home to major river basins, which is why they rely on hydroelectric power. The central region features flat, open terrain with no mountain ranges to act as barriers. It is also sparsely populated, with vast expanses of farmland and pastureland well-suited for the construction of large-scale wind farms, leading to a reliance on wind energy. As for the rest of the country, the dependence on fossil fuels stems from the U.S.’s abundant coal reserves. Furthermore, while wind and solar energy are “intermittent” in nature, energy generated from natural gas can be more easily controlled."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "zhu10-cmd.github.io",
+    "title": "Geyouyou Zhu",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites.\n\n1 + 1\n\n[1] 2"
+    "text": "LinkedIn\nGitHub\nEmail\nMedia Portfolio\n\nEducation:\nCurrent Junior in Statistics and Data Science Major\n2028 | St. Olaf College\nExperience:\nPhotographer\n2026 Jun-Jul | Pocono Spring\nMarketing Department Intern\n2025 Jun-Aug | UWC Changshu China"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "Movie reviews provide a way to understand how people respond to films through both written language and numerical ratings. In a review, people can show positive or negative opinions using different words, while they can use rating to measure their overall feeling of a film. These two types information may be related.\nIn this project, I will analyze movie reviews from Rotten Tomatoes. Investigating the relationship between sentiment of the words used in reviews and other results, such as review type, review score, if the reviewer is top critics or not.\nThe Rotten Tomatoes movie reviews data sourced by Kaggle, collect data form publicly available website since Jan 1, 1800 till Oct 31, 2020. Most of the part in this project uses the data only from Jan 1, 2020 till Oct 31, 2020."
+  },
+  {
+    "objectID": "about.html#introduction",
+    "href": "about.html#introduction",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "Movie reviews provide a way to understand how people respond to films through both written language and numerical ratings. In a review, people can show positive or negative opinions using different words, while they can use rating to measure their overall feeling of a film. These two types information may be related.\nIn this project, I will analyze movie reviews from Rotten Tomatoes. Investigating the relationship between sentiment of the words used in reviews and other results, such as review type, review score, if the reviewer is top critics or not.\nThe Rotten Tomatoes movie reviews data sourced by Kaggle, collect data form publicly available website since Jan 1, 1800 till Oct 31, 2020. Most of the part in this project uses the data only from Jan 1, 2020 till Oct 31, 2020."
+  },
+  {
+    "objectID": "about.html#raw-data",
+    "href": "about.html#raw-data",
+    "title": "Mini Project 1",
+    "section": "Raw data",
+    "text": "Raw data"
+  },
+  {
+    "objectID": "about.html#the-relationship-between-the-review-type-and-review-content",
+    "href": "about.html#the-relationship-between-the-review-type-and-review-content",
+    "title": "Mini Project 1",
+    "section": "The relationship between the review type and review content",
+    "text": "The relationship between the review type and review content\nDo movie reviews labeled “Fresh” tend to have more positive sentiment, while reviews labeled “Rotten” tend to have more negative sentiment?\nHypothesis: Fresh reviews will have more positive sentiment, while Rotten reviews will have more negative sentiment.\n\n\n# A tibble: 2 × 2\n  review_type      n\n  &lt;chr&gt;        &lt;int&gt;\n1 Fresh       720210\n2 Rotten      409807\n\n\n# A tibble: 4 × 3\n  review_type sentiment       n\n  &lt;chr&gt;       &lt;chr&gt;       &lt;int&gt;\n1 Fresh       negative   616368\n2 Fresh       positive  1105860\n3 Rotten      negative   498258\n4 Rotten      positive   385109\n\n\n\n\n\n\n\n\n\n\n\nThe bar chart above shows that Fresh reviews have a higher proportion of positive sentiment, while Rotten reviews have a higher proportion of negative sentiment. The distribution of sentiments words are different between Fresh and Rotten reviews."
+  },
+  {
+    "objectID": "about.html#will-the-top-critics-tend-to-use-longer-words-in-the-review",
+    "href": "about.html#will-the-top-critics-tend-to-use-longer-words-in-the-review",
+    "title": "Mini Project 1",
+    "section": "Will the top critics tend to use longer words in the review?",
+    "text": "Will the top critics tend to use longer words in the review?\nHypothesis: top critics might use longer and fancier words.\n\n\n# A tibble: 2 × 3\n  top_critic average_word_length median_word_length\n  &lt;lgl&gt;                    &lt;dbl&gt;              &lt;int&gt;\n1 FALSE                     4.80                  4\n2 TRUE                      4.83                  4\n\n\nThe tibble above shows that the average word length of the review from top critics are a little bit longer than ragular critics. The median word length from both side is the same. Thus, the top critics won’t use longer or more flowery words to evaluate the movie."
+  },
+  {
+    "objectID": "about.html#make-a-word-cloud-for-top-and-regular-critics",
+    "href": "about.html#make-a-word-cloud-for-top-and-regular-critics",
+    "title": "Mini Project 1",
+    "section": "Make a word cloud for top and regular critics",
+    "text": "Make a word cloud for top and regular critics\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFrom these two word clouds from top critics and regular critics, it shows there is no significant difference in the words chosen by these two groups of people. This further substantiates the earlier point that top critics do not use longer, more sophisticated, or more elaborate vocabulary in their reviews."
+  },
+  {
+    "objectID": "about.html#the-relationship-between-the-sentiment-of-review-content-and-review-score",
+    "href": "about.html#the-relationship-between-the-sentiment-of-review-content-and-review-score",
+    "title": "Mini Project 1",
+    "section": "The relationship between the sentiment of review content and review score",
+    "text": "The relationship between the sentiment of review content and review score\nHypothesis: the higher the review score is, the larger number of positive words used in review content, thus the sentiment score will be higher.\n\n\n\n\n\n\n\n\n\nThe scatter plot above shows the relationship between sentiment score and review score. The linear line shows that the higher the sentiment score is the higher the review score is, which suggests a possible positive correlation between the sentiment score and review score. Therefore, overall the Fresh status review and reviewers who give the film higher score will use more positive words in their review content."
   }
 ]

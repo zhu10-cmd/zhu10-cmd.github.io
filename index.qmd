@@ -1,11 +1,50 @@
 ---
-title: "zhu10-cmd.github.io"
+title: "Geyouyou Zhu"
+image: headshot.jpg
+toc: false
+format:
+  html:
+    theme:
+      light: morph
+      dark: flatly
 ---
 
-This is a Quarto website.
+::: {.columns}
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+::: {.column width="35%"}
 
-```{r}
-1 + 1
-```
+![](headshot.jpg){fig-alt="Portrait of Geyouyou Zhu" width="80%"}
+
+
+[LinkedIn](https://www.linkedin.com/in/geyouyou-zhu-125939335/)
+
+[GitHub](https://github.com/zhu10-cmd)
+
+[Email](mailto:zhu10@stolaf.edu)
+
+[Media Portfolio](https://canva.link/gmmccfgolzflciz)
+
+:::
+
+::: {.column width="65%"}
+
+**Education:**
+
+Current Junior in Statistics and Data Science Major
+
+2028 | St. Olaf College
+
+**Experience:**
+
+Photographer
+
+2026 Jun-Jul | Pocono Spring
+
+Marketing Department Intern
+
+2025 Jun-Aug | UWC Changshu China
+
+
+:::
+
+:::

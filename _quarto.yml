@@ -8,15 +8,17 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: about.qmd
+        text: Mini Project 1
+      - href: resources.qmd
+        text: Choropleth maps
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
+    theme: morph
     css: styles.css
     toc: true
+    page-layout: full
 
 
 

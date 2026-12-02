@@ -1,0 +1,273 @@
+---
+title: "Choropleth maps"
+---
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(usmap)
+library(plotly)
+library(readxl)
+library(janitor)
+library(dplyr)
+library(maps)
+```
+
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+#read in the data
+
+sheets <- excel_sheets("/Users/zhugeyouyou/Desktop/zhu10-cmd.github.io/generation_monthly.xlsx")
+data_sheets <- sheets[1:19]
+
+energy_2025 <- read_excel(
+  "/Users/zhugeyouyou/Desktop/zhu10-cmd.github.io/generation_monthly.xlsx",
+  sheet = "2025_Final",
+  skip = 4
+)
+
+#clean the column names
+clean_energy_2025 <- energy_2025 |>
+  clean_names()
+
+#switch the name of the state
+state_lookup <- tibble(
+  state = state.abb,
+  region = str_to_lower(state.name)
+)
+
+#let both of them has region column with lower case state names
+clean_energy_2025 <- clean_energy_2025 |>
+  left_join(state_lookup, by = "state")
+
+#clean these two dataset and join them together
+us_states <- map_data("state") |>
+  mutate(region = str_to_lower(region))
+
+map_data <- us_states |>
+  left_join(clean_energy_2025, by = "region")
+
+```
+
+
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+#create a dataset for the renewable resources
+renewable_sources <- c(
+  "Solar Thermal and Photovoltaic",
+  "Wind",
+  "Hydroelectric Conventional",
+  "Other Biomass",
+  "Wood and Wood Derived Fuels",
+  "Geothermal"
+)
+
+
+#calculate the total power generation for each state.
+total_generation <- clean_energy_2025 |>
+  group_by(region) |>
+  summarise(
+    total_mwh = sum(
+      `generation_megawatthours`,
+      na.rm = TRUE))
+
+#calculate the renewable energy power generation for each state.
+renewable_generation <- clean_energy_2025 |>
+  filter(`energy_source` %in% renewable_sources) |>
+  group_by(region) |>
+  summarise(
+    renewable_mwh = sum(
+      `generation_megawatthours`,
+      na.rm = TRUE))
+
+#combine the two results.
+energy_summary <- total_generation |>
+  left_join(renewable_generation, by = "region") |>
+  mutate(
+    renewable_pct =
+      renewable_mwh / total_mwh * 100
+  )
+
+#combine with us_state data
+map_data_1 <- us_states |>
+  left_join(energy_summary, by = "region")
+```
+
+
+## Graph 1: Renewable Resources
+
+Data source: eia.gov
+
+As can be seen from this map, renewable energy generation in the western half of the United States is projected to be relatively higher than in the eastern half by 2025, with the exception of Maine and Vermont, which also show higher levels of generation.
+
+These regional disparities in renewable energy output are likely driven by a combination of factors, including the distribution of natural resources, geography, population density, policy frameworks, and the historical structure of the power grid. For. instance, the western and mid-western regions possess vast tracts of flat, inexpensive, and sparsely populated land, with concentrated wind and solar energy resources and abundant sunshine. However, the eastern region is characterized by a dense population, high forest coverage, and significant topographical variation, making it difficult to develop large-scale, land-intensive onshore wind power or centralized photovoltaic projects. In Maine and Vermont, by contrast, the relatively small population and the absence of energy-intensive heavy industry result in a very low baseline for total electricity demand; consequently, even a small number of renewable energy projects can account for a very high share of total power generation.
+
+```{r}
+#| echo: false
+#| output: true
+#| include: true
+#| message: false
+#| warning: false
+
+#numeric static map of the renewable resources
+
+p1 <- ggplot(map_data_1) +
+  geom_polygon(
+    aes(
+      x = long,
+      y = lat,
+      group = group,
+      fill = renewable_pct,
+      text = paste(
+    "State:", region,
+    "<br>Renewable Energy:", renewable_pct, "%"))) +
+  coord_map() +
+  scale_fill_gradient(
+    low = "lightyellow",
+    high = "darkgreen",
+    name = "Renewable Energy (%)") +
+  labs(
+    title = "Renewable Energy Generation by State",
+    subtitle = "Percentage of total electricity generation",
+    caption = "Source: U.S. Energy Information Administration",
+    x = NULL,
+    y = NULL) +
+  theme_void()
+
+p1
+
+#numeric interactive map of the renewable resources
+p2 <- ggplotly(p1)
+
+p2
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+#because there are too many energy sources, so divid them into different big groups.
+# Group energy sources into broader categories
+
+energy_grouped <- clean_energy_2025 |>
+  filter(
+    energy_source != "Total",
+    !is.na(energy_source)) |>
+  mutate(
+    energy_group = case_when(
+      energy_source %in% c(
+        "Coal",
+        "Natural Gas",
+        "Other Gases",
+        "Petroleum") ~ "Fossil Fuels",
+
+      energy_source %in% c(
+        "Hydroelectric Conventional",
+        "Pumped Storage") ~ "Hydroelectric",
+
+      energy_source == "Wind" ~ "Wind",
+
+      energy_source == "Solar Thermal and Photovoltaic" ~ "Solar",
+
+      energy_source == "Nuclear" ~ "Nuclear",
+
+      energy_source %in% c(
+        "Other Biomass",
+        "Wood and Wood Derived Fuels") ~ "Bioenergy",
+
+      energy_source %in% c(
+        "Geothermal",
+        "Other") ~ "Geothermal & Other",
+
+      TRUE ~ NA_character_
+    )
+  ) |>
+  filter(!is.na(energy_group))
+
+
+#determine the primary category with the highest electricity generation for each state.
+primary_group <- energy_grouped |>
+  group_by(region, energy_group) |>
+  summarise(
+    total_mwh = sum(
+      generation_megawatthours,
+      na.rm = TRUE
+    ),
+    .groups = "drop"
+  ) |>
+  group_by(region) |>
+  slice_max(
+    order_by = total_mwh,
+    n = 1,
+    with_ties = FALSE
+  ) |>
+  ungroup()
+
+#combine the data
+map_data_primary <- us_states |>
+  left_join(
+    primary_group,
+    by = c("region"))
+```
+
+
+## Graph 2: Main Energy Source
+
+As shown in this map, most parts of the United States still rely primarily on fossil fuels for their energy supply, while Washington, Oregon, and Idaho depend on hydroelectric power. Meanwhile, some flat areas in the central region rely on wind power.
+
+Washington, Oregon, and Idaho—located in the Pacific Northwest—experience high levels of precipitation and snowfall and are home to major river basins, which is why they rely on hydroelectric power. The central region features flat, open terrain with no mountain ranges to act as barriers. It is also sparsely populated, with vast expanses of farmland and pastureland well-suited for the construction of large-scale wind farms, leading to a reliance on wind energy. As for the rest of the country, the dependence on fossil fuels stems from the U.S.'s abundant coal reserves. Furthermore, while wind and solar energy are "intermittent" in nature, energy generated from natural gas can be more easily controlled.
+
+```{r}
+#| echo: false
+#| output: true
+#| include: true
+#| message: false
+#| warning: false
+
+#categorical static map
+
+p3 <- ggplot(map_data_primary) +
+  geom_polygon(
+    aes(
+      x = long,
+      y = lat,
+      group = group,
+      fill = energy_group
+    ),
+    color = "white"
+  ) +
+  coord_map() +
+  scale_fill_brewer(
+    palette = "Set2",
+    name = "Main Energy Source"
+  ) +
+  labs(
+    title = "Primary Energy Source by State",
+    subtitle = "Leading energy category by electricity generation",
+    caption = "Source: U.S. Energy Information Administration",
+    x = NULL,
+    y = NULL
+  ) +
+  theme_void()
+
+p3
+
+
+#categorical interactive map of the renewable resources
+p4 <- ggplotly(p3)
+
+p4
+```
+

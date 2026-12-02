@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>About – zhu10-cmd.github.io</title>
+<title>Mini Project 1 – zhu10-cmd.github.io</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,41 +22,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -77,7 +42,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d2f1e7c476fd8c942dd79011a687d184.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -133,33 +98,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./about.html" aria-current="page"> 
-<span class="menu-text">About</span></a>
+<span class="menu-text">Mini Project 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resources.html"> 
+<span class="menu-text">Choropleth maps</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#raw-data" id="toc-raw-data" class="nav-link" data-scroll-target="#raw-data">Raw data</a></li>
+  <li><a href="#the-relationship-between-the-review-type-and-review-content" id="toc-the-relationship-between-the-review-type-and-review-content" class="nav-link" data-scroll-target="#the-relationship-between-the-review-type-and-review-content">The relationship between the review type and review content</a></li>
+  <li><a href="#will-the-top-critics-tend-to-use-longer-words-in-the-review" id="toc-will-the-top-critics-tend-to-use-longer-words-in-the-review" class="nav-link" data-scroll-target="#will-the-top-critics-tend-to-use-longer-words-in-the-review">Will the top critics tend to use longer words in the review?</a></li>
+  <li><a href="#make-a-word-cloud-for-top-and-regular-critics" id="toc-make-a-word-cloud-for-top-and-regular-critics" class="nav-link" data-scroll-target="#make-a-word-cloud-for-top-and-regular-critics">Make a word cloud for top and regular critics</a></li>
+  <li><a href="#the-relationship-between-the-sentiment-of-review-content-and-review-score" id="toc-the-relationship-between-the-sentiment-of-review-content-and-review-score" class="nav-link" data-scroll-target="#the-relationship-between-the-sentiment-of-review-content-and-review-score">The relationship between the sentiment of review content and review score</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">About</h1>
+<h1 class="title">Mini Project 1</h1>
 </div>
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page-left">
 
     
   
@@ -171,15 +152,98 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>About this site</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Movie reviews provide a way to understand how people respond to films through both written language and numerical ratings. In a review, people can show positive or negative opinions using different words, while they can use rating to measure their overall feeling of a film. These two types information may be related.</p>
+<p>In this project, I will analyze movie reviews from Rotten Tomatoes. Investigating the relationship between sentiment of the words used in reviews and other results, such as review type, review score, if the reviewer is top critics or not.</p>
+<p>The Rotten Tomatoes movie reviews data sourced by Kaggle, collect data form publicly available website since Jan 1, 1800 till Oct 31, 2020. Most of the part in this project uses the data only from Jan 1, 2020 till Oct 31, 2020.</p>
+</section>
+<section id="raw-data" class="level2">
+<h2 class="anchored" data-anchor-id="raw-data">Raw data</h2>
+</section>
+<section id="the-relationship-between-the-review-type-and-review-content" class="level2">
+<h2 class="anchored" data-anchor-id="the-relationship-between-the-review-type-and-review-content">The relationship between the review type and review content</h2>
+<p>Do movie reviews labeled “Fresh” tend to have more positive sentiment, while reviews labeled “Rotten” tend to have more negative sentiment?</p>
+<p>Hypothesis: Fresh reviews will have more positive sentiment, while Rotten reviews will have more negative sentiment.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
+<pre><code># A tibble: 2 × 2
+  review_type      n
+  &lt;chr&gt;        &lt;int&gt;
+1 Fresh       720210
+2 Rotten      409807</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  review_type sentiment       n
+  &lt;chr&gt;       &lt;chr&gt;       &lt;int&gt;
+1 Fresh       negative   616368
+2 Fresh       positive  1105860
+3 Rotten      negative   498258
+4 Rotten      positive   385109</code></pre>
 </div>
 </div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="about_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="A bar chart shows the proportion of sentiment content by review type. Negative is represent by red, and positive is represent by blue. X-axis is two different types of reviews, which is Fresh and Rotten, the y-axis is the proportion from 0.00 to 1.00. The positive sentiment of Fresh reveiw is around 0.625, and the positive sentiment of Rotten review is around 0.4375. There is legend at the right side of the chart." width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The bar chart above shows that Fresh reviews have a higher proportion of positive sentiment, while Rotten reviews have a higher proportion of negative sentiment. The distribution of sentiments words are different between Fresh and Rotten reviews.</p>
+</section>
+<section id="will-the-top-critics-tend-to-use-longer-words-in-the-review" class="level2">
+<h2 class="anchored" data-anchor-id="will-the-top-critics-tend-to-use-longer-words-in-the-review">Will the top critics tend to use longer words in the review?</h2>
+<p>Hypothesis: top critics might use longer and fancier words.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  top_critic average_word_length median_word_length
+  &lt;lgl&gt;                    &lt;dbl&gt;              &lt;int&gt;
+1 FALSE                     4.80                  4
+2 TRUE                      4.83                  4</code></pre>
+</div>
+</div>
+<p>The tibble above shows that the average word length of the review from top critics are a little bit longer than ragular critics. The median word length from both side is the same. Thus, the top critics won’t use longer or more flowery words to evaluate the movie.</p>
+</section>
+<section id="make-a-word-cloud-for-top-and-regular-critics" class="level2">
+<h2 class="anchored" data-anchor-id="make-a-word-cloud-for-top-and-regular-critics">Make a word cloud for top and regular critics</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="about_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="about_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>From these two word clouds from top critics and regular critics, it shows there is no significant difference in the words chosen by these two groups of people. This further substantiates the earlier point that top critics do not use longer, more sophisticated, or more elaborate vocabulary in their reviews.</p>
+</section>
+<section id="the-relationship-between-the-sentiment-of-review-content-and-review-score" class="level2">
+<h2 class="anchored" data-anchor-id="the-relationship-between-the-sentiment-of-review-content-and-review-score">The relationship between the sentiment of review content and review score</h2>
+<p>Hypothesis: the higher the review score is, the larger number of positive words used in review content, thus the sentiment score will be higher.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="about_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The scatter plot above shows the relationship between sentiment score and review score. The linear line shows that the higher the sentiment score is the higher the review score is, which suggests a possible positive correlation between the sentiment score and review score. Therefore, overall the Fresh status review and reviewers who give the film higher score will use more positive words in their review content.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
